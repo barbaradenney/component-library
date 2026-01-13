@@ -83,6 +83,25 @@ yarn docs:cms
 
 This starts both Docusaurus and the Decap CMS server, allowing you to edit content at `http://localhost:3000/admin/`.
 
+### With Storybook
+
+To run the documentation site, CMS, and Storybook together:
+
+```bash
+yarn docs:all
+```
+
+This starts:
+- Docusaurus at `http://localhost:3000`
+- Decap CMS at `http://localhost:3000/admin/`
+- Storybook at `http://localhost:6006`
+
+To run Storybook only:
+
+```bash
+yarn storybook
+```
+
 ### Build
 
 To build the documentation site for production:
