@@ -120,3 +120,42 @@
   background: var(--ifm-color-primary);
   color: white;
 }
+
+/* Mobile placeholder */
+.placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  padding: 2rem;
+  background: linear-gradient(135deg, #f0f4f8 0%, #e2e8f0 100%);
+  min-height: 120px;
+}
+
+.placeholderIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  background: #4a5568;
+  border-radius: 8px;
+  color: white;
+}
+
+.placeholderText {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.placeholderLabel {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--ifm-color-emphasis-800);
+}
+
+.placeholderDescription {
+  font-size: 0.8125rem;
+  color: var(--ifm-color-emphasis-600);
+}
