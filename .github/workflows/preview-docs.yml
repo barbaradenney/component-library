@@ -1,0 +1,54 @@
+name: Preview Documentation
+
+on:
+  pull_request:
+    paths:
+      - 'apps/docs/**'
+      - 'packages/web-components/**'
+      - 'packages/css-library/**'
+
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18.19.0'
+          cache: 'yarn'
+
+      - name: Install workspace dependencies
+        run: yarn install --immutable
+
+      - name: Build web components
+        run: |
+          cd packages/web-components
+          yarn build
+
+      - name: Build CSS library
+        run: |
+          cd packages/css-library
+          yarn build
+
+      - name: Build documentation site
+        run: |
+          cd apps/docs
+          yarn build
+        env:
+          NODE_ENV: production
+
+      # Optional: Deploy preview to Netlify or similar service
+      # - name: Deploy preview to Netlify
+      #   uses: nwtgck/actions-netlify@v2
+      #   with:
+      #     publish-dir: apps/docs/build
+      #     github-token: ${{ secrets.GITHUB_TOKEN }}
+      #     deploy-message: "Deploy from PR ${{ github.event.number }}"
+      #     alias: pr-${{ github.event.number }}
+      #   env:
+      #     NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+      #     NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}

@@ -26,3 +26,9 @@ packages/storybook/storybook-static/
 # Allow weekly report files to be tracked
 !packages/design-system-dashboard-cli/output/*.csv
 !packages/design-system-dashboard-cli/output/-*.txt
+
+# Docusaurus
+apps/docs/.docusaurus/
+apps/docs/build/
+apps/team-docs/.docusaurus/
+apps/team-docs/build/

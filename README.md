@@ -9,24 +9,29 @@ This repository is for contributors and maintainers of the VA Design System. If 
 
 ## Repository structure
 
-This is a monorepo containing the following packages:
+This is a monorepo containing the following packages and apps:
 
-- `web-components`
-- `react-components` (deprecated)
-- `css-library`
-- `storybook`
-- `design-system-dashboard-cli`
-- `integration-examples`
+### Apps (`apps/`)
 
-The `core` package is for bundling the `web-components` and `react-components` packages into one for publishing.
-  - **note:** The `web-components` package contains web components and the React bindings for those web components.
-  - **note:** The `react-components` package is deprecated and will be removed in a future release.
+- `docs` - VA Design System documentation site (design.va.gov) built with Docusaurus and Decap CMS
+- `team-docs` - Internal team documentation site
 
-The `storybook` package is for the combined story files from each `*-components` package.
+### Packages (`packages/`)
 
-The `design-system-dashboard-cli` package is used to gather metrics on design system usage.
+- `web-components` - Stencil-based web components (primary, framework-agnostic)
+- `react-components` (deprecated) - React-specific components
+- `css-library` - Design tokens, utility classes, and SCSS foundations
+- `core` - Bundle package for publishing
+- `storybook` - Component documentation and visual testing
+- `design-system-dashboard-cli` - Analytics and usage tracking tools
+- `integration-examples` - Framework integration examples
 
-The `integration-examples` package is for examples of how to integrate the VA Design System into different frameworks and build tools outside of vets-website ([VA.gov](https://VA.gov)).
+**Notes:**
+- The `web-components` package contains web components and the React bindings for those web components.
+- The `react-components` package is deprecated and will be removed in a future release.
+- The `storybook` package is for the combined story files from each `*-components` package.
+- The `design-system-dashboard-cli` package is used to gather metrics on design system usage.
+- The `integration-examples` package is for examples of how to integrate the VA Design System into different frameworks and build tools outside of vets-website ([VA.gov](https://VA.gov)).
 
 # Running Build via Storybook
 
@@ -53,6 +58,47 @@ This setup script automates the following tasks:
 4. `cd ../storybook/`
    1. `yarn install`
    2. `yarn storybook`
+
+## Running the Documentation Site
+
+The documentation site is built with [Docusaurus](https://docusaurus.io/) and includes [Decap CMS](https://decapcms.org/) for content management.
+
+### Development
+
+To start the documentation site locally:
+
+```bash
+yarn docs
+```
+
+This will start the Docusaurus development server at `http://localhost:3000`.
+
+### With Decap CMS
+
+To run the documentation site with the local CMS for content editing:
+
+```bash
+yarn docs:cms
+```
+
+This starts both Docusaurus and the Decap CMS server, allowing you to edit content at `http://localhost:3000/admin/`.
+
+### Build
+
+To build the documentation site for production:
+
+```bash
+yarn docs:build
+```
+
+### Team Documentation
+
+For internal team documentation:
+
+```bash
+yarn team-docs      # Start dev server on port 3003
+yarn team-docs:cms  # Start with CMS
+```
 
 ## Running tests for web components
 
